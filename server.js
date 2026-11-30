@@ -21,7 +21,7 @@ res.json(result.rows);
     } catch (error) {
         res.status(500).json({ error: "Kunde inte hämta trainers."})
     }
-})
+});
 
 app.get("/api/types", async(req, res) => {
 
@@ -134,9 +134,7 @@ app.delete('/api/trainers/:id', async (req, res) => {
         res.status(400).json({ error : "Cant delete trainer."})
     
     }
-})
-
-
+});
 
 
 app.listen(port, () => {

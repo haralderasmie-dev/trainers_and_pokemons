@@ -4,6 +4,48 @@ const getTrainers = async() => {
     return data
 };
 
+const createCard = (trainer) => {
+    const card = document.createElement("article");
+    card.className = "trainer_Card";
+
+    const name = document.createElement("h2");
+    name.textContent = trainer.name;
+
+    const age = document.createElement("p");
+    age.textContent = trainer.age + " years old"
+
+    const updateAge = document.createElement("input")
+    updateAge.placeholder = "Update age";
+    updateAge.type = "number";
+
+    const updateButton = document.createElement("button")
+    updateButton.textContent = "Update age"
+    updateButton.addEventListener("click", () => {
+        updateTrainerAge(trainer.id, updateAge.value)
+
+    });
+
+    const gender = document.createElement("p")
+    gender.textContent = trainer.gender;
+
+    const pokemon = document.createElement("p");
+    pokemon.textContent = trainer.pokemon
+
+    const type = document.createElement("p");
+    type.textContent = trainer.category
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener('click', () => {
+        deleteTrainer(trainer.id)
+    })
+
+    card.append(name, age, updateAge, updateButton, gender, pokemon, type, deleteBtn)
+
+    return card;
+}
+
+
 const showTrainers = async() => {
     const trainersElement = document.querySelector("#trainers");
     try {
@@ -18,33 +60,6 @@ const showTrainers = async() => {
         console.log(error.message)
     }
 }
-
-/*
-const createTrainers = (trainers) => {
-    const trainer = document.createElement("article")
-    trainer.className = "trainer_Card";
-    
-    const name = document.createElement("a")
-    name.textContent = trainers.name
-
-    const age = document.createElement("a")
-    age.textContent = trainers.age
-
-    const gender = document.createElement("a")
-    gender.textContent = trainers.gender
-
-    const pokemon = document.createElement("a")
-    pokemon.textContent = trainers.pokemon
-
-    const category = document.createElement("a")
-    category.textContent = trainers.category
-
-    trainer.append(name, " ", age, " ", gender, " ", pokemon, " = ", category)
-
-    return trainer
-} */
-
-//--------------------------------------
 
 const getTypes = async() => {
     const response = await fetch("/api/types");
@@ -71,50 +86,6 @@ const showTypes = async() => {
         console.log(error.message)
     }
 }
-
-const createCard = (trainer) => {
-
-    const card = document.createElement("article");
-    card.className = "trainer_Card";
-
-    const name = document.createElement("h2");
-    name.textContent = trainer.name;
-
-    const age = document.createElement("p");
-    age.textContent = trainer.age + " years old"
-
-    const updateAge = document.createElement("input")
-    updateAge.placeholder = "Update age";
-    updateAge.type = "number";
-
-    const updateButton = document.createElement("button")
-    updateButton.textContent = "Update age"
-    updateButton.addEventListener("click", () => {
-        updateTrainerAge(trainer.id, updateAge.value)
-
-    })
-
-    const gender = document.createElement("p")
-    gender.textContent = trainer.gender;
-
-    const pokemon = document.createElement("p");
-    pokemon.textContent = trainer.pokemon
-
-    const type = document.createElement("p");
-    type.textContent = trainer.category
-
-    const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "Delete";
-    deleteBtn.addEventListener('click', () => {
-        deleteTrainer(trainer.id)
-    })
-
-    card.append(name, age, updateAge, updateButton, gender, pokemon, type, deleteBtn)
-
-    return card;
-}
-
-
 
 //----------------------------------------------
 
@@ -151,7 +122,6 @@ form.addEventListener("submit", async(event) => {
     } catch (error) {
         console.log(error.message);
     }
-
 })
 
 const deleteTrainer = async (id) => {
@@ -182,8 +152,38 @@ const updateTrainerAge = async(id, age) => {
     } else {
         message.textContent = data.error;
     }
-}
+};
 
 
 showTypes();
 showTrainers();
+
+
+
+
+/*
+const createTrainers = (trainers) => {
+    const trainer = document.createElement("article")
+    trainer.className = "trainer_Card";
+    
+    const name = document.createElement("a")
+    name.textContent = trainers.name
+
+    const age = document.createElement("a")
+    age.textContent = trainers.age
+
+    const gender = document.createElement("a")
+    gender.textContent = trainers.gender
+
+    const pokemon = document.createElement("a")
+    pokemon.textContent = trainers.pokemon
+
+    const category = document.createElement("a")
+    category.textContent = trainers.category
+
+    trainer.append(name, " ", age, " ", gender, " ", pokemon, " = ", category)
+
+    return trainer
+} */
+
+//--------------------------------------
