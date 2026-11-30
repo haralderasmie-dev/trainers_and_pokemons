@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script defer src="./script.js"></script>
+    <link rel="stylesheet" href="./style.css">
+    <title>Document</title>
+
+</head>
+
+<body>
+    <h1>Trainers with Pokemons</h1>
+
+    <form id="addTrainer">
+        <input id="name" placeholder="Name" required>
+        <input id="age" placeholder="Age" required>
+        <input id="gender" placeholder="Gender" required>
+        <p></p>
+        <input id="pokemon" placeholder="Pokemon" required>
+
+        <select id="types" required>
+            <option value="">Choose Type</option>
+        </select>
+        
+        <button type="submit">Add to trainers</button>
+        
+        <p id="message"></p>
+
+    </form>
+
+    <div id="trainers">Laddar trainers...</div>
+
+</body>
+</html>
