@@ -73,8 +73,7 @@ try {
 } catch (error) {
     console.log(error.message);
     res.status(400).json({error: "Kunde inte spara trainer."});    
-}
-
+    }
 });
 
 
@@ -95,7 +94,7 @@ app.patch("/api/trainers/:id/update", async(req, res) => {
 } catch (error) {
     console.log(error.message);
     res.status(400).json({ error: 'Kunde inte ändra åldern.'})
-}
+    }
 });
 
 app.delete('/api/trainers/:id', async (req, res) => {
